@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Apps</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  padding: 30px;
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+.section {
+  max-width: 800px;
+  margin: 30px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* ---------- COMMON ---------- */
+input, select, textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 100%;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+}
+
+/* ---------- TASK 1 ---------- */
+form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.register-btn { background:#4CAF50; color:white; }
+
+/* ---------- TABLE ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th, table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+table th { background:#f0f0f0; }
+
+/* ---------- TASK 3 ---------- */
+.todo-input {
+  display: flex;
+  gap: 10px;
+}
+
+ul { list-style:none; padding:0; }
+
+li {
+  display:flex;
+  justify-content:space-between;
+  background:#f9f9f9;
+  padding:10px;
+  margin-top:10px;
+  border-radius:5px;
+}
+
+li.completed span {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* ---------- TASK 4 ---------- */
+.note {
+  background:#f9f9f9;
+  padding:15px;
+  margin-top:10px;
+  border-radius:5px;
+  position:relative;
+}
+
+.note-actions {
+  position:absolute;
+  top:10px;
+  right:10px;
+}
+
+/* ---------- TASK 5 ---------- */
+.profile-wrapper {
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.profile-preview {
+  background:#f9f9f9;
+  padding:15px;
+  border-radius:8px;
+  text-align:center;
+}
+
+.avatar {
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  background:#ddd;
+  object-fit:cover;
+}
+/* task 7 */
+.rating {
+  font-size: 25px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.rating span {
+  margin-right: 5px;
+}
+
+.feedback-item {
+  background: #f9f9f9;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  position: relative;
+}
+
+.feedback-item .stars {
+  color: #FFC107;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #e53935;
+  color: white;
+  border: none;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+/* task 8 */
+.tracker {
+    background: #fff;
+    padding: 20px;
+    width: 320px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .summary {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+  }
+
+  .box {
+    width: 30%;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .income { background: #d4f8d4; }
+  .expense { background: #ffd6d6; }
+  .balance { background: #dbe9ff; }
+
+  input, select, button {
+    width: 100%;
+    padding: 8px;
+    margin-top: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #43a047;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px;
+    margin-bottom: 5px;
+    background: #f1f1f1;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+
+  .minus { color: red; }
+  .plus { color: green; }
+  /* task 15 */
+  /* ===== DARK THEME ===== */
+body.dark {
+  background: #121212;
+  color: #ffffff;
+}
+
+body.dark .section {
+  background: #1e1e1e;
+  box-shadow: 0 0 10px rgba(255,255,255,0.1);
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select {
+  background: #2c2c2c;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+body.dark button {
+  background: #2196F3;
+}
+
+body.dark table th {
+  background: #333;
+}
+
+body.dark li {
+  background: #2a2a2a;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= TASK 1 ================= -->
+<h1>1. Student Registration</h1>
+<div class="section">
+<form id="studentForm">
+  <input id="sName" placeholder="Name">
+  <input id="sAge" type="number" placeholder="Age">
+  <input id="sEmail" placeholder="Email">
+  <select id="sCourse">
+    <option value="">Select Course</option>
+    <option>BCA</option><option>BSc</option><option>BCom</option><option>BA</option>
+  </select>
+  <div class="error" id="studentError"></div>
+  <button class="register-btn">Register</button>
+</form>
+
+<table>
+<thead><tr><th>Name</th><th>Age</th><th>Email</th><th>Course</th></tr></thead>
+<tbody id="studentList"></tbody>
+</table>
+</div>
+
+<!-- ================= TASK 2 ================= -->
+<h1>2. Login & Logout</h1>
+<div class="section" id="loginBox">
+  <div class="error" id="loginError"></div>
+  <input id="loginUser" placeholder="Username">
+  <input id="loginPass" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<div class="section" id="dashboard" style="display:none">
+  <h2 id="userText"></h2>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<!-- ================= TASK 3 ================= -->
+<h1>3. To-Do Manager</h1>
+<div class="section">
+  <div class="todo-input">
+    <input id="taskInput" placeholder="Task">
+    <button onclick="addTask()">Add</button>
+  </div>
+  <ul id="taskList"></ul>
+</div>
+
+<!-- ================= TASK 4 ================= -->
+<h1>4. Notes App</h1>
+<div class="section">
+  <textarea id="noteInput" placeholder="Write note..."></textarea>
+  <button onclick="saveNote()">Save</button>
+  <div id="notesList"></div>
+</div>
+
+<!-- ================= TASK 5 ================= -->
+<h1>5. User Profile Manager</h1>
+<div class="section">
+<div class="profile-wrapper">
+<div>
+  <input type="file" id="pImage">
+  <input id="pNameInput" placeholder="Name">
+  <input id="pEmailInput" placeholder="Email">
+  <textarea id="pBioInput" placeholder="Bio"></textarea>
+  <button onclick="saveProfile()">Save</button>
+</div>
+
+<div class="profile-preview">
+  <img id="avatar" class="avatar">
+  <p id="pNameText">—</p>
+  <p id="pEmailText">—</p>
+  <p id="pBioText">—</p>
+</div>
+</div>
+</div>
+<!-- --------------------------------task 6 -->
+ <h1>6. Contact Management App</h1>
+
+<div class="section">
+  <h2>Add Contact</h2>
+
+  <input type="text" id="cName" placeholder="Contact Name">
+  <input type="text" id="cPhone" placeholder="Phone Number">
+  <input type="email" id="cEmail" placeholder="Email">
+  <div class="error" id="contactError"></div>
+
+  <button onclick="addContact()">Add Contact</button>
+
+  <h2 style="margin-top:20px;">Contact List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="contactList"></tbody>
+  </table>
+</div>
+<!-- ---------------------task 7 -->
+ <h1>7. Feedback Collection App</h1>
+
+<div class="container">
+
+  <h2>Give Your Feedback</h2>
+
+  <!-- Rating -->
+  <div class="rating">
+    <span onclick="setRating(1)">⭐</span>
+    <span onclick="setRating(2)">⭐</span>
+    <span onclick="setRating(3)">⭐</span>
+    <span onclick="setRating(4)">⭐</span>
+    <span onclick="setRating(5)">⭐</span>
+  </div>
+
+  <textarea id="feedbackText" placeholder="Write your feedback..."></textarea>
+  <div class="error" id="feedbackError"></div>
+
+  <button onclick="submitFeedback()">Submit Feedback</button>
+
+  <h2 style="margin-top:20px;">Feedback List</h2>
+  <div id="feedbackList"></div>
+
+</div><hr>
+
+<!-- ---------------------task 8 -->
+ <div class="tracker">
+  <h2>8.Expense Tracker</h2>
+
+  <div class="summary">
+    <div class="box income">
+      Income<br>
+      ₹<span id="income">0</span>
+    </div>
+    <div class="box expense">
+      Expense<br>
+      ₹<span id="expense">0</span>
+    </div>
+    <div class="box balance">
+      Balance<br>
+      ₹<span id="balance">0</span>
+    </div>
+  </div>
+
+  <input type="text" id="text" placeholder="Enter description">
+  <input type="number" id="amount" placeholder="Enter amount">
+  <select id="type">
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+  </select>
+  <button onclick="addTransaction()">Add</button>
+
+  <ul id="list"></ul>
+</div><hr>
+<!-- ----------------task 9 -->
+ <!-- ================= TASK 9 ================= -->
+<h1>9. Daily Task Planner</h1>
+
+<div class="section">
+  <input type="date" id="taskDate">
+  <input type="text" id="dailyTask" placeholder="Enter task">
+  <div class="error" id="plannerError"></div>
+
+  <button onclick="addDailyTask()">Add Task</button>
+
+  <h2 style="margin-top:20px;">Tasks</h2>
+  <ul id="plannerList"></ul>
+</div><hr>
+<!-- ---------------- -->
+ <!-- ================= TASK 10 ================= -->
+<h1>10. Password Strength Checker</h1>
+
+<div class="section">
+  <input type="password" id="passwordInput" placeholder="Enter password">
+  <p id="strengthText"></p>
+
+  <ul>
+    <li id="len">❌ Minimum 8 characters</li>
+    <li id="upper">❌ Uppercase letter</li>
+    <li id="lower">❌ Lowercase letter</li>
+    <li id="number">❌ Number</li>
+    <li id="special">❌ Special character</li>
+  </ul>
+</div>
+
+<!-- task 11 -->
+<h1>11. Real-Time Form Validation</h1>
+
+<div class="section">
+  <input id="vName" placeholder="Name">
+  <div class="error" id="vNameErr"></div>
+
+  <input id="vEmail" placeholder="Email">
+  <div class="error" id="vEmailErr"></div>
+
+  <input id="vPass" type="password" placeholder="Password">
+  <div class="error" id="vPassErr"></div>
+
+  <button disabled id="vBtn">Submit</button>
+</div>
+<!-- task 12 -->
+ <h1>12. Product Search & Filter</h1>
+
+<div class="section">
+  <input id="searchInput" placeholder="Search product...">
+
+  <ul id="productList">
+    <li>Mobile</li>
+    <li>Laptop</li>
+    <li>Headphones</li>
+    <li>Keyboard</li>
+    <li>Mouse</li>
+    <li>Smart Watch</li>
+  </ul>
+</div>
+<!-- task 13 -->
+ <h1>13. Dashboard App</h1>
+
+<div class="section" style="display:flex;">
+  <div style="width:200px;">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('profile')">Profile</button>
+    <button onclick="showPage('settings')">Settings</button>
+  </div>
+
+  <div style="margin-left:20px; flex:1;">
+    <div id="home">🏠 Home Content</div>
+    <div id="profile" style="display:none;">👤 Profile Content</div>
+    <div id="settings" style="display:none;">⚙️ Settings Content</div>
+  </div>
+</div>
+<!-- task 14 -->
+ <h1>14. Multi-Step Registration</h1>
+
+<div class="section">
+  <p id="progress">Step 1 of 3</p>
+
+  <div id="step1">
+    <input placeholder="Name">
+    <button onclick="nextStep(2)">Next</button>
+  </div>
+
+  <div id="step2" style="display:none;">
+    <input placeholder="Email">
+    <button onclick="nextStep(3)">Next</button>
+  </div>
+
+  <div id="step3" style="display:none;">
+    <input placeholder="Password">
+    <button onclick="alert('Registration Completed')">Finish</button>
+  </div>
+</div>
+<!-- task 15 -->
+ <h1>15. Theme Switcher</h1>
+
+<div class="section">
+  <button onclick="toggleTheme()">Toggle Theme</button>
+</div>
+<!-- task 16 -->
+ <h1>16. Login Attempts Tracker</h1>
+
+<div class="section">
+  <input id="laUser" placeholder="Username">
+  <input id="laPass" type="password" placeholder="Password">
+  <div class="error" id="laError"></div>
+  <button onclick="trackLogin()">Login</button>
+</div>
+
+<!-- task 17 -->
+ <h1>17. Feedback Dashboard</h1>
+
+<div class="section">
+  <p>Total Feedbacks: <strong id="totalFb">0</strong></p>
+  <p>Average Rating: <strong id="avgRating">0</strong></p>
+</div><hr>
+
+<!-- task 18 -->
+ <h1>18. Admin Panel</h1>
+
+<div class="section">
+  <input id="adminName" placeholder="Enter name">
+  <button onclick="addAdmin()">Add</button>
+
+  <ul id="adminList"></ul>
+</div>
+<hr>
+
+<!-- task 19 -->
+ <h1>19. Form Submission History</h1>
+
+<div class="section">
+  <input id="fhName" placeholder="Name">
+  <button onclick="saveHistory()">Submit</button>
+
+  <ul id="historyList"></ul>
+</div><hr>
+<!-- task 20 -->
+ <h1>20. Notification Center</h1>
+
+<div class="section">
+  <input id="notifyText" placeholder="Notification message">
+  <button onclick="addNotification()">Notify</button>
+
+  <ul id="notifyList"></ul>
+</div><hr>
+
+<!-- task 21 -->
+ <h1>21. Responsive Navigation Menu</h1>
+
+<div class="section">
+  <button onclick="toggleNav()">☰ Menu</button>
+  <ul id="navMenu" style="display:none;">
+    <li>Home</li>
+    <li>About</li>
+    <li>Services</li>
+    <li>Contact</li>
+  </ul>
+</div><hr>
+
+<!-- task 22 -->
+ <h1>22. User Activity Tracker</h1>
+
+<div class="section">
+  <p id="activityText">No activity yet</p>
+</div>
+
+<!-- task 23 -->
+ <h1>23. Profile Completion Status</h1>
+
+<div class="section">
+  <input oninput="checkProfile()" placeholder="Name">
+  <input oninput="checkProfile()" placeholder="Email">
+  <input oninput="checkProfile()" placeholder="Phone">
+
+  <p>Profile Completion: <strong id="percent">0%</strong></p>
+</div>
+
+<!-- task 24 -->
+ <h1>24. Survey App</h1>
+
+<div class="section">
+  <select id="surveyAns">
+    <option value="">Choose</option>
+    <option>Excellent</option>
+    <option>Good</option>
+    <option>Average</option>
+  </select>
+  <button onclick="submitSurvey()">Submit</button>
+
+  <p id="surveyResult"></p>
+</div>
+
+<!-- task 25 -->
+ <h1>25. Chat UI (No Backend)</h1>
+
+<div class="section">
+  <div id="chatBox"></div>
+  <input id="chatInput" placeholder="Type message">
+  <button onclick="sendMsg()">Send</button>
+</div>
+<!-- task 26 -->
+ <h1>26. User Settings (Auto Save)</h1>
+
+<div class="section">
+  <input id="settingName" placeholder="Username">
+</div>
+<!-- task 27 -->
+ <h1>27. Product Management</h1>
+
+<div class="section">
+  <input id="prodInput" placeholder="Add product">
+  <button onclick="addProduct()">Add</button>
+
+  <input id="prodSearch" placeholder="Search">
+  <ul id="prodList"></ul>
+</div>
+
+<!-- task 28 -->
+ <h1>28. Registration Approval</h1>
+
+<div class="section">
+  <button onclick="approve()">Approve</button>
+  <button onclick="reject()">Reject</button>
+
+  <p id="regStatus">Status: Pending</p>
+</div>
+<!-- task 29 -->
+ <h1>29. Form Draft Save</h1>
+
+<div class="section">
+  <textarea id="draftText" placeholder="Write something..."></textarea>
+</div>
+
+<!-- task 30 -->
+ <h1>30. Session Timeout Warning</h1>
+
+<div class="section">
+  <p id="timerText">Session Active</p>
+</div>
+<!-- task 31 -->
+ <h1>31. Mini CRM App</h1>
+
+<div class="section">
+  <input id="custName" placeholder="Customer Name">
+  <button onclick="addCustomer()">Add</button>
+
+  <ul id="custList"></ul>
+  <p id="custDetails"></p>
+</div>
+
+<!-- task 32 -->
+ <h1>32. Support Ticket System</h1>
+
+<div class="section">
+  <input id="ticketText" placeholder="Issue description">
+  <button onclick="addTicket()">Submit Ticket</button>
+  <ul id="ticketList"></ul>
+</div>
+
+<!-- task 33 -->
+ <h1>33. Employee Attendance</h1>
+
+<div class="section">
+  <button onclick="mark('Present')">Present</button>
+  <button onclick="mark('Absent')">Absent</button>
+  <p id="attStatus"></p>
+</div>
+<!-- task 34 -->
+ <h1>34. Dashboard Analytics</h1>
+
+<div class="section">
+  <p>Users: 1200</p>
+  <p>Sales: ₹45,000</p>
+  <p>Visits: 8,900</p>
+</div>
+
+<!-- task 35 -->
+ <!-- TASK 35 FIXED -->
+<h1>35. Form Wizard</h1>
+
+<div class="section">
+  <div id="fwStep1">
+    <input id="userType" placeholder="Type: student / worker">
+    <button onclick="nextWizardStep()">Next</button>
+  </div>
+
+  <div id="fwStep2" style="display:none;">
+    <p id="stepMsg"></p>
+  </div>
+</div>
+
+<!-- task 36 -->
+ <h1>36. User Role Management</h1>
+
+<div class="section">
+  <select id="roleSel">
+    <option>User</option>
+    <option>Admin</option>
+  </select>
+  <p id="roleText"></p>
+</div>
+
+<!-- task 37 -->
+ <h1>37. Polling App</h1>
+
+<div class="section">
+  <button onclick="vote('Yes')">Yes</button>
+  <button onclick="vote('No')">No</button>
+
+  <p id="pollResult"></p>
+</div>
+
+<!-- task 38 -->
+ <h1>38. Profile Image Upload</h1>
+
+<div class="section">
+  <input type="file" onchange="previewImg(event)">
+  <br><br>
+  <img id="imgPreview" width="120">
+</div>
+
+<!-- task 39 -->
+ <h1>39. Notification Preference</h1>
+
+<div class="section">
+  <label>
+    <input type="checkbox" id="emailNoti"> Email Notifications
+  </label>
+</div>
+
+<!-- task 40 -->
+ <h1>40. Login History Viewer</h1>
+
+<div class="section">
+  <button onclick="addLogin()">Simulate Login</button>
+  <ul id="loginList"></ul>
+</div>
+<!-- task 41 -->
+ <h1>41. E-Learning Course Listing</h1>
+<div class="section">
+  <ul id="courseList"></ul>
+</div>
+
+<!-- task 42 -->
+ <h1>42. Task Progress Monitor</h1>
+<div class="section">
+  <input id="pmTask" placeholder="Task name">
+  <input id="pmProgress" type="number" placeholder="Progress %" min="0" max="100">
+  <button onclick="addProgressTask()">Add</button>
+  <ul id="pmList"></ul>
+</div>
+<!-- task 43 -->
+ <h1>43. Validation Rules Manager</h1>
+<div class="section">
+  <input id="vrInput" placeholder="Enter value">
+  <p id="vrMsg"></p>
+</div>
+
+<!-- task 44 -->
+ <h1>44. Account Deactivation</h1>
+<div class="section">
+  <button onclick="deactivateAccount()">Deactivate Account</button>
+  <p id="deactStatus">Status: Active</p>
+</div>
+
+<!-- task 45 -->
+ <h1>45. Mini Project Tracker</h1>
+<div class="section">
+  <input id="projName" placeholder="Project Name">
+  <select id="projStatus">
+    <option>Pending</option>
+    <option>In Progress</option>
+    <option>Completed</option>
+  </select>
+  <button onclick="addProject()">Add</button>
+  <ul id="projList"></ul>
+</div>
+
+<!-- task 46 -->
+ <h1>46. System Settings</h1>
+<div class="section">
+  <label><input type="checkbox" onchange="saveSetting(this)"> Auto Update</label><br>
+  <label><input type="checkbox" onchange="saveSetting(this)"> Notifications</label>
+</div>
+
+<!-- task 47 -->
+ <h1>47. User Report Generator</h1>
+<div class="section">
+  <button onclick="generateReport()">Generate Report</button>
+  <pre id="reportBox"></pre>
+</div>
+<!-- task 48 -->
+ <h1>48. Booking Form</h1>
+<div class="section">
+  <input id="bkName" placeholder="Name">
+  <input type="date" id="bkDate">
+  <button onclick="bookNow()">Book</button>
+  <p id="bkStatus"></p>
+</div>
+
+<!-- task 49 -->
+ <h1>49. Calculator</h1>
+<div class="section">
+  <input id="calA" type="number">
+  <input id="calB" type="number">
+  <select id="calOp">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">*</option>
+    <option value="/">/</option>
+  </select>
+  <button onclick="calc()">Calculate</button>
+  <p id="calResult"></p>
+</div>
+
+
+<!-- task 50 -->
+ <h1>50. Mini Admin Dashboard</h1>
+<div class="section">
+  <input id="adName" placeholder="User Name">
+  <input id="adRole" placeholder="Role">
+  <button onclick="addUser()">Add User</button>
+
+  <p>Total Users: <strong id="userCount">0</strong></p>
+
+  <table>
+    <thead><tr><th>Name</th><th>Role</th></tr></thead>
+    <tbody id="adTable"></tbody>
+  </table>
+</div>
+
+
+
+
+
+
+
+
+
+
+<script>
+/* TASK 1 */
+studentForm.onsubmit = e => {
+  e.preventDefault();
+  const n=sName.value,a=sAge.value,e1=sEmail.value,c=sCourse.value;
+  if(!n||!a||!e1||!c) return studentError.textContent="All fields required";
+  studentList.innerHTML += `<tr><td>${n}</td><td>${a}</td><td>${e1}</td><td>${c}</td></tr>`;
+  studentForm.reset();
+}
+
+/* TASK 2 */
+if(localStorage.user) showDash();
+function login(){
+  if(loginUser.value==="admin" && loginPass.value==="1234"){
+    localStorage.user=loginUser.value; showDash();
+  } else loginError.textContent="Invalid login";
+}
+function showDash(){
+  loginBox.style.display="none";
+  dashboard.style.display="block";
+  userText.textContent="Welcome "+localStorage.user;
+}
+function logout(){
+  localStorage.removeItem("user");
+  location.reload();
+}
+
+/* TASK 3 */
+function addTask(){
+  if(!taskInput.value) return;
+  taskList.innerHTML += `<li><span>${taskInput.value}</span>
+  <button onclick="this.parentElement.remove()">Delete</button></li>`;
+  taskInput.value="";
+}
+
+/* TASK 4 */
+let notes=JSON.parse(localStorage.notes||"[]");
+function saveNote(){
+  notes.push(noteInput.value);
+  localStorage.notes=JSON.stringify(notes);
+  displayNotes(); noteInput.value="";
+}
+function displayNotes(){
+  notesList.innerHTML="";
+  notes.forEach(n=>notesList.innerHTML+=`<div class="note">${n}</div>`);
+}
+displayNotes();
+
+/* TASK 5 */
+pImage.onchange=e=>{
+  const r=new FileReader();
+  r.onload=()=>avatar.src=r.result;
+  r.readAsDataURL(e.target.files[0]);
+}
+function saveProfile(){
+  pNameText.textContent=pNameInput.value;
+  pEmailText.textContent=pEmailInput.value;
+  pBioText.textContent=pBioInput.value;
+}
+// task 6
+/* ================= TASK 6 ================= */
+
+let contacts = JSON.parse(localStorage.getItem("contacts")) || [];
+const contactList = document.getElementById("contactList");
+const contactError = document.getElementById("contactError");
+
+function addContact() {
+  const name = document.getElementById("cName").value.trim();
+  const phone = document.getElementById("cPhone").value.trim();
+  const email = document.getElementById("cEmail").value.trim();
+
+  if (!name || !phone || !email) {
+    contactError.textContent = "All fields are required!";
+    return;
+  }
+
+  contactError.textContent = "";
+
+  contacts.push({ name, phone, email });
+  localStorage.setItem("contacts", JSON.stringify(contacts));
+
+  document.getElementById("cName").value = "";
+  document.getElementById("cPhone").value = "";
+  document.getElementById("cEmail").value = "";
+
+  displayContacts();
+}
+
+function displayContacts() {
+  contactList.innerHTML = "";
+
+  contacts.forEach((contact, index) => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${contact.name}</td>
+      <td>${contact.phone}</td>
+      <td>${contact.email}</td>
+      <td>
+        <button onclick="deleteContact(${index})" style="background:#e53935;color:white;">Delete</button>
+      </td>
+    `;
+
+    contactList.appendChild(row);
+  });
+}
+
+function deleteContact(index) {
+  contacts.splice(index, 1);
+  localStorage.setItem("contacts", JSON.stringify(contacts));
+  displayContacts();
+}
+
+// Load contacts on page load
+displayContacts();
+// task 7
+/* ================= TASK 7 ================= */
+
+let selectedRating = 0;
+let feedbacks = JSON.parse(localStorage.getItem("feedbacks")) || [];
+
+const feedbackList = document.getElementById("feedbackList");
+const feedbackError = document.getElementById("feedbackError");
+
+function setRating(rating) {
+  selectedRating = rating;
+  const stars = document.querySelectorAll(".rating span");
+  stars.forEach((star, index) => {
+    star.style.opacity = index < rating ? "1" : "0.3";
+  });
+}
+
+function submitFeedback() {
+  const text = document.getElementById("feedbackText").value.trim();
+
+  if (selectedRating === 0 || text === "") {
+    feedbackError.textContent = "Please select rating and write feedback!";
+    return;
+  }
+
+  feedbackError.textContent = "";
+
+  feedbacks.push({
+    rating: selectedRating,
+    comment: text
+  });
+
+  localStorage.setItem("feedbacks", JSON.stringify(feedbacks));
+  document.getElementById("feedbackText").value = "";
+  selectedRating = 0;
+  setRating(0);
+  displayFeedbacks();
+}
+
+function displayFeedbacks() {
+  feedbackList.innerHTML = "";
+
+  feedbacks.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "feedback-item";
+
+    div.innerHTML = `
+      <div class="stars">${"⭐".repeat(item.rating)}</div>
+      <p>${item.comment}</p>
+      <button class="delete-btn" onclick="deleteFeedback(${index})">Delete</button>
+    `;
+
+    feedbackList.appendChild(div);
+  });
+}
+
+function deleteFeedback(index) {
+  feedbacks.splice(index, 1);
+  localStorage.setItem("feedbacks", JSON.stringify(feedbacks));
+  displayFeedbacks();
+}
+
+// Load on page refresh
+displayFeedbacks();
+// task 8
+ let income = 0;
+  let expense = 0;
+
+  function addTransaction() {
+    const text = document.getElementById("text").value;
+    const amount = Number(document.getElementById("amount").value);
+    const type = document.getElementById("type").value;
+
+    if (text === "" || amount === "") {
+      alert("Please enter all fields");
+      return;
+    }
+
+    const li = document.createElement("li");
+
+    if (type === "income") {
+      income += amount;
+      li.innerHTML = `${text} <span class="plus">+₹${amount}</span>`;
+    } else {
+      expense += amount;
+      li.innerHTML = `${text} <span class="minus">-₹${amount}</span>`;
+    }
+
+    document.getElementById("list").appendChild(li);
+
+    document.getElementById("income").innerText = income;
+    document.getElementById("expense").innerText = expense;
+    document.getElementById("balance").innerText = income - expense;
+
+    document.getElementById("text").value = "";
+    document.getElementById("amount").value = "";
+  }
+  /* ================= TASK 9 ================= */
+
+let plannerTasks = JSON.parse(localStorage.getItem("plannerTasks")) || [];
+
+function addDailyTask(){
+  const date = document.getElementById("taskDate").value;
+  const task = document.getElementById("dailyTask").value.trim();
+
+  if(!date || !task){
+    plannerError.textContent = "Please select date and enter task!";
+    return;
+  }
+
+  plannerError.textContent = "";
+
+  plannerTasks.push({ date, task });
+  localStorage.setItem("plannerTasks", JSON.stringify(plannerTasks));
+
+  document.getElementById("dailyTask").value = "";
+  displayPlannerTasks();
+}
+
+function displayPlannerTasks(){
+  plannerList.innerHTML = "";
+
+  plannerTasks.forEach((item, index) => {
+    plannerList.innerHTML += `
+      <li>
+        <span><strong>${item.date}</strong> - ${item.task}</span>
+        <button onclick="deletePlannerTask(${index})">Delete</button>
+      </li>
+    `;
+  });
+}
+
+function deletePlannerTask(index){
+  plannerTasks.splice(index, 1);
+  localStorage.setItem("plannerTasks", JSON.stringify(plannerTasks));
+  displayPlannerTasks();
+}
+
+displayPlannerTasks();
+// task 10
+/* ================= TASK 10 ================= */
+
+const passwordInput = document.getElementById("passwordInput");
+const strengthText = document.getElementById("strengthText");
+
+passwordInput.addEventListener("input", checkPassword);
+
+function checkPassword(){
+  const pass = passwordInput.value;
+
+  const lengthCheck = pass.length >= 8;
+  const upperCheck = /[A-Z]/.test(pass);
+  const lowerCheck = /[a-z]/.test(pass);
+  const numberCheck = /[0-9]/.test(pass);
+  const specialCheck = /[@$!%*?&]/.test(pass);
+
+  updateRule("len", lengthCheck);
+  updateRule("upper", upperCheck);
+  updateRule("lower", lowerCheck);
+  updateRule("number", numberCheck);
+  updateRule("special", specialCheck);
+
+  const score = [lengthCheck, upperCheck, lowerCheck, numberCheck, specialCheck].filter(Boolean).length;
+
+  if(score <= 2){
+    strengthText.textContent = "Strength: Weak";
+    strengthText.style.color = "red";
+  } else if(score <= 4){
+    strengthText.textContent = "Strength: Medium";
+    strengthText.style.color = "orange";
+  } else {
+    strengthText.textContent = "Strength: Strong";
+    strengthText.style.color = "green";
+  }
+}
+
+function updateRule(id, condition){
+  document.getElementById(id).textContent =
+    (condition ? "✔️ " : "❌ ") + document.getElementById(id).textContent.slice(2);
+}
+// task 11
+const vName = document.getElementById("vName");
+const vEmail = document.getElementById("vEmail");
+const vPass = document.getElementById("vPass");
+const vBtn = document.getElementById("vBtn");
+
+[vName, vEmail, vPass].forEach(i => i.addEventListener("input", validateForm));
+
+function validateForm(){
+  let valid = true;
+
+  if(vName.value.length < 3){
+    vNameErr.textContent = "Minimum 3 characters";
+    valid = false;
+  } else vNameErr.textContent = "";
+
+  if(!vEmail.value.includes("@")){
+    vEmailErr.textContent = "Invalid email";
+    valid = false;
+  } else vEmailErr.textContent = "";
+
+  if(vPass.value.length < 6){
+    vPassErr.textContent = "Minimum 6 characters";
+    valid = false;
+  } else vPassErr.textContent = "";
+
+  vBtn.disabled = !valid;
+}
+// task 12
+searchInput.addEventListener("keyup", () => {
+  const value = searchInput.value.toLowerCase();
+  document.querySelectorAll("#productList li").forEach(item => {
+    item.style.display = item.textContent.toLowerCase().includes(value)
+      ? "block" : "none";
+  });
+});
+// task 13
+function showPage(id){
+  ["home","profile","settings"].forEach(p =>
+    document.getElementById(p).style.display = "none"
+  );
+  document.getElementById(id).style.display = "block";
+}
+// task 14
+function nextStep(step){
+  document.getElementById("step1").style.display="none";
+  document.getElementById("step2").style.display="none";
+  document.getElementById("step3").style.display="none";
+
+  document.getElementById("step"+step).style.display="block";
+  progress.textContent = `Step ${step} of 3`;
+}
+// task 15
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+  const isDark = document.body.classList.contains("dark");
+  localStorage.theme = isDark ? "dark" : "light";
+}
+// task 16
+let attempts = Number(localStorage.attempts || 0);
+
+function trackLogin(){
+  if(attempts >= 3){
+    laError.textContent = "Account locked due to multiple attempts!";
+    return;
+  }
+
+  if(laUser.value === "admin" && laPass.value === "1234"){
+    alert("Login Successful!");
+    localStorage.attempts = 0;
+  } else {
+    attempts++;
+    localStorage.attempts = attempts;
+    laError.textContent = `Invalid login! Attempts: ${attempts}/3`;
+  }
+}
+// task 17
+function updateFeedbackStats(){
+  const data = JSON.parse(localStorage.feedbacks || "[]");
+  totalFb.textContent = data.length;
+
+  if(data.length === 0){
+    avgRating.textContent = "0";
+    return;
+  }
+
+  const avg = data.reduce((a,b)=>a+b.rating,0) / data.length;
+  avgRating.textContent = avg.toFixed(1);
+}
+updateFeedbackStats();
+// task 18
+let admins = JSON.parse(localStorage.admins || "[]");
+
+function addAdmin(){
+  if(!adminName.value) return;
+  admins.push(adminName.value);
+  localStorage.admins = JSON.stringify(admins);
+  adminName.value="";
+  renderAdmins();
+}
+
+function renderAdmins(){
+  adminList.innerHTML="";
+  admins.forEach((a,i)=>{
+    adminList.innerHTML += `
+      <li>${a}
+        <button onclick="editAdmin(${i})">Edit</button>
+        <button onclick="deleteAdmin(${i})">Delete</button>
+      </li>`;
+  });
+}
+
+function editAdmin(i){
+  const newName = prompt("Edit name", admins[i]);
+  if(newName){
+    admins[i] = newName;
+    localStorage.admins = JSON.stringify(admins);
+    renderAdmins();
+  }
+}
+
+function deleteAdmin(i){
+  admins.splice(i,1);
+  localStorage.admins = JSON.stringify(admins);
+  renderAdmins();
+}
+
+renderAdmins();
+// task 19
+let historyData = JSON.parse(localStorage.history || "[]");
+
+function saveHistory(){
+  historyData.push({
+    name: fhName.value,
+    time: new Date().toLocaleString()
+  });
+  localStorage.history = JSON.stringify(historyData);
+  fhName.value="";
+  showHistory();
+}
+
+function showHistory(){
+  historyList.innerHTML="";
+  historyData.forEach(h=>{
+    historyList.innerHTML += `<li>${h.name} - ${h.time}</li>`;
+  });
+}
+showHistory();
+// task 20
+let notifications = JSON.parse(localStorage.notify || "[]");
+
+function addNotification(){
+  if(!notifyText.value) return;
+  notifications.unshift(notifyText.value);
+  localStorage.notify = JSON.stringify(notifications);
+  notifyText.value="";
+  showNotifications();
+}
+
+function showNotifications(){
+  notifyList.innerHTML="";
+  notifications.forEach((n,i)=>{
+    notifyList.innerHTML += `
+      <li>${n}
+        <button onclick="removeNotification(${i})">❌</button>
+      </li>`;
+  });
+}
+
+function removeNotification(i){
+  notifications.splice(i,1);
+  localStorage.notify = JSON.stringify(notifications);
+  showNotifications();
+}
+
+showNotifications();
+// task 21
+function toggleNav(){
+  navMenu.style.display =
+    navMenu.style.display === "none" ? "block" : "none";
+}
+// task 22
+["click","mousemove","keydown"].forEach(event=>{
+  document.addEventListener(event, ()=>{
+    activityText.textContent =
+      "Last activity: " + new Date().toLocaleTimeString();
+  });
+});
+// task 23
+function checkProfile(){
+  const inputs = document.querySelectorAll(
+    "h1 + .section input"
+  );
+  let filled = 0;
+  inputs.forEach(i => i.value && filled++);
+  percent.textContent = Math.round((filled/inputs.length)*100) + "%";
+}
+// task 24
+function submitSurvey(){
+  if(!surveyAns.value) return;
+  surveyResult.textContent =
+    "You selected: " + surveyAns.value;
+}
+// task 25
+function sendMsg(){
+  if(!chatInput.value) return;
+  chatBox.innerHTML += `<p>🧑 ${chatInput.value}</p>`;
+  chatInput.value="";
+}
+// task 26
+settingName.value = localStorage.settingName || "";
+
+settingName.addEventListener("input", ()=>{
+  localStorage.settingName = settingName.value;
+});
+// task 27
+let products = [];
+
+function addProduct(){
+  products.push(prodInput.value);
+  prodInput.value="";
+  renderProducts();
+}
+
+prodSearch.onkeyup = renderProducts;
+
+function renderProducts(){
+  prodList.innerHTML="";
+  products
+    .filter(p => p.toLowerCase().includes(prodSearch.value.toLowerCase()))
+    .forEach(p => prodList.innerHTML += `<li>${p}</li>`);
+}
+// task 28
+function approve(){ regStatus.textContent="Status: Approved"; }
+function reject(){ regStatus.textContent="Status: Rejected"; }
+// task 29
+draftText.value = localStorage.draft || "";
+
+draftText.addEventListener("input", ()=>{
+  localStorage.draft = draftText.value;
+});
+// task 30
+let timeout;
+
+function resetTimer(){
+  clearTimeout(timeout);
+  timerText.textContent="Session Active";
+  timeout = setTimeout(()=>{
+    timerText.textContent="⚠️ Session Expired!";
+  }, 5000);
+}
+
+["click","mousemove","keydown"].forEach(e =>
+  document.addEventListener(e, resetTimer)
+);
+
+resetTimer();
+// task 31
+let customers = [];
+
+function addCustomer(){
+  customers.push(custName.value);
+  custName.value="";
+  renderCustomers();
+}
+
+function renderCustomers(){
+  custList.innerHTML="";
+  customers.forEach(c=>{
+    custList.innerHTML +=
+      `<li onclick="showDetail('${c}')">${c}</li>`;
+  });
+}
+
+function showDetail(name){
+  custDetails.textContent = "Customer Details: " + name;
+}
+
+// task 32
+function addTicket(){
+  if(!ticketText.value) return;
+  ticketList.innerHTML +=
+    `<li>🟡 ${ticketText.value} (Open)</li>`;
+  ticketText.value="";
+}
+
+// task 33
+function mark(status){
+  attStatus.textContent =
+    "Attendance: " + status;
+}
+// task 35
+/* TASK 35 FIXED */
+function nextWizardStep(){
+  document.getElementById("fwStep1").style.display = "none";
+  document.getElementById("fwStep2").style.display = "block";
+
+  stepMsg.textContent =
+    userType.value === "student"
+      ? "Show student form"
+      : "Show worker form";
+}
+// task 36
+roleSel.onchange = ()=>{
+  roleText.textContent =
+    "Current Role: " + roleSel.value;
+};
+// task 37
+let yes=0,no=0;
+function vote(ans){
+  ans==="Yes" ? yes++ : no++;
+  pollResult.textContent =
+    `Yes: ${yes} | No: ${no}`;
+}
+// task 38
+function previewImg(e){
+  imgPreview.src =
+    URL.createObjectURL(e.target.files[0]);
+}
+// task 39
+emailNoti.checked = localStorage.noti === "on";
+
+emailNoti.onchange = ()=>{
+  localStorage.noti =
+    emailNoti.checked ? "on" : "off";
+};
+// task 40
+let history =
+  JSON.parse(localStorage.logins || "[]");
+
+function addLogin(){
+  history.push(new Date().toLocaleString());
+  localStorage.logins = JSON.stringify(history);
+  renderLogins();
+}
+
+function renderLogins(){
+  loginList.innerHTML="";
+  history.forEach(h =>
+    loginList.innerHTML += `<li>${h}</li>`
+  );
+}
+
+renderLogins();
+// task 41
+const courses = ["HTML Basics", "CSS Mastery", "JavaScript Pro", "React Intro"];
+
+courseList.innerHTML = courses.map(c => `<li>📘 ${c}</li>`).join("");
+// task 42
+function addProgressTask(){
+  pmList.innerHTML += `
+    <li>${pmTask.value}
+      <progress value="${pmProgress.value}" max="100"></progress>
+    </li>`;
+  pmTask.value = pmProgress.value = "";
+}
+// task 43
+vrInput.oninput = ()=>{
+  vrMsg.textContent =
+    vrInput.value.length < 5
+    ? "❌ Minimum 5 characters"
+    : "✅ Valid input";
+};
+// task 44
+function deactivateAccount(){
+  deactStatus.textContent = "Status: Deactivated ❌";
+}
+// task 45
+function addProject(){
+  projList.innerHTML += `
+    <li>${projName.value} - <strong>${projStatus.value}</strong></li>`;
+  projName.value="";
+}
+// task 46
+function saveSetting(el){
+  alert(el.parentElement.textContent.trim() + " saved");
+}
+// task 47
+function generateReport(){
+  reportBox.textContent = `
+User Report
+-----------
+Name: Admin
+Role: Manager
+Logins: 25
+Status: Active
+`;
+}
+// task 48
+function bookNow(){
+  bkStatus.textContent = `Booked for ${bkName.value} on ${bkDate.value}`;
+}
+// task 49
+function calc(){
+  const a = +calA.value, b = +calB.value;
+  calResult.textContent = "Result: " + eval(a + calOp.value + b);
+}
+// task 50
+let adminUsers = [];
+
+function addUser(){
+  adminUsers.push({name: adName.value, role: adRole.value});
+  adName.value = adRole.value = "";
+  renderUsers();
+}
+
+function renderUsers(){
+  adTable.innerHTML="";
+  adminUsers.forEach(u=>{
+    adTable.innerHTML += `<tr><td>${u.name}</td><td>${u.role}</td></tr>`;
+  });
+  userCount.textContent = adminUsers.length;
+}
+</script>
+
+</body>
+</html>
